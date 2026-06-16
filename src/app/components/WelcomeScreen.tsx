@@ -41,11 +41,9 @@ overflow-hidden
 <div
 className="
 absolute
-w-[800px]
-h-[800px]
-rounded-full
-bg-orange-500/20
-blur-[180px]
+w-full
+h-full
+bg-orange-200
 animate-pulse
 "
 />
@@ -69,7 +67,7 @@ WELCOME TO
 </div>
 
 <Image
-            src="/logo.png"
+            src="/logo.jpg"
             alt="TRANZO"
             width={500}
             height={700}

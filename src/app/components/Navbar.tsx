@@ -37,7 +37,7 @@ export default function Navbar() {
             >
 
               <Image
-                src="/logo.png"
+                src="/logo.jpg"
                 width={150}
                 height={150}
                 alt="Tranzo"
@@ -379,9 +379,9 @@ International Freight Forwarding
       <div
         className={`
         fixed
-        top-[80px]
-        left-100
-        w-90
+        top-[96px]
+        left-10
+        w-full
         bg-orange-300
         z-20
         overflow-auto

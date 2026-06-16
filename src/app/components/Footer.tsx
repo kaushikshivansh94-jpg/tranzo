@@ -116,7 +116,7 @@ gap-14
 
 <Image
 
-src="/logo.png"
+src="/logo.jpg"
 
 width={220}
 
