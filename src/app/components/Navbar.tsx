@@ -37,9 +37,9 @@ export default function Navbar() {
             >
 
               <Image
-                src="/logo.jpg"
-                width={150}
-                height={150}
+                src="/logo.png"
+                width={180}
+                height={56}
                 alt="Tranzo"
                 priority
               />

@@ -67,10 +67,10 @@ WELCOME TO
 </div>
 
 <Image
-            src="/logo.jpg"
+            src="/logo.png"
             alt="TRANZO"
             width={500}
-            height={700}
+            height={155}
             priority
             className="object-contain"
           />
