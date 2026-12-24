@@ -1,429 +1,52 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-
-import {
-Phone,
-Mail,
-MapPin
-} from "lucide-react";
-
-const quickLinks=[
-
-{
-name:"Home",
-link:"/"
-},
-
-{
-name:"About Us",
-link:"/about/who-we-are"
-},
-
-{
-name:"Services",
-link:"/services/multimodal"
-},
-
-{
-name:"Our Branches",
-link:"/branches"
-},
-
-{
-name:"Fleet With Us",
-link:"/fleet-with-us"
-},
-
-{
-name:"Contact",
-link:"/contact"
-}
-
-]
-
-const serviceLinks=[
-
-{
-name:"Multimodal Transportation",
-link:"/services/multimodal"
-},
-
-{
-name:"Road Transportation",
-link:"/services/road"
-},
-
-{
-name:"Warehousing Solution",
-link:"/services/warehouse"
-},
-
-{
-name:"3PL & Inventory",
-link:"/services/3pl"
-},
-
-{
-name:"4PL Logistics",
-link:"/services/4pl"
-},
-
-{
-name:"Project Cargo",
-link:"/services/project"
-}
-
-]
-
-export default function Footer(){
-
-return(
-
-<footer
-className="
-bg-black
-text-white
-"
->
-
-<div
-className="
-max-w-[1500px]
-
-mx-auto
-
-px-8
-
-py-24
-"
->
-
-<div
-className="
-grid
-
-lg:grid-cols-4
-
-gap-14
-"
->
-
-{/* LOGO */}
-
-<div>
-
-<Image
-
-src="/logo.png"
-
-width={220}
-
-height={68}
-
-alt="Tranzo"
-
-className="
-mb-8
-rounded-xl
-bg-white
-p-3
-"
-/>
-
-
-<p
-className="
-text-gray-300
-
-leading-8
-"
->
-
-Premium logistics solutions built for
-efficient transportation warehousing
-and business growth.
-
-</p>
-
-
-<div
-className="
-flex
-
-gap-4
-
-mt-8
-"
->
-</div>
-</div>
-
-
-
-{/* QUICK MENU */}
-
-<div>
-
-<h3
-className="
-text-2xl
-
-font-bold
-
-mb-8
-
-text-orange-500
-"
->
-
-Quick Navigation
-
-</h3>
-
-
-<div
-className="
-space-y-5
-"
->
-
-{
-
-quickLinks.map((item)=>(
-
-<Link
-
-key={item.name}
-
-href={item.link}
-
-className="
-block
-
-hover:text-orange-400
-"
->
-
-{item.name}
-
-</Link>
-
-))
-
-}
-
-</div>
-
-</div>
-
-
-
-
-{/* SERVICES */}
-
-<div>
-
-<h3
-className="
-text-2xl
-
-font-bold
-
-mb-8
-
-text-orange-500
-"
->
-
-Services
-
-</h3>
-
-
-<div
-className="
-space-y-5
-"
->
-
-{
-
-serviceLinks.map((item)=>(
-
-<Link
-
-key={item.name}
-
-href={item.link}
-
-className="
-block
-
-hover:text-orange-400
-"
->
-
-{item.name}
-
-</Link>
-
-))
-
-}
-
-</div>
-
-</div>
-
-
-
-
-{/* CONTACT */}
-
-<div>
-
-<h3
-className="
-text-2xl
-
-font-bold
-
-mb-8
-
-text-orange-500
-"
->
-
-Contact
-
-</h3>
-
-
-<div
-className="
-space-y-6
-"
->
-
-<div
-className="
-flex
-gap-4
-"
->
-
-<Phone/>
-
-<div>
-
-+91 7060234005
-
-</div>
-
-</div>
-
-
-
-<div
-className="
-flex
-gap-4
-"
->
-
-<Mail/>
-
-<div>
-
-info@tranzoglobal.com
-
-</div>
-
-</div>
-
-
-
-<div
-className="
-flex
-gap-4
-"
->
-
-<MapPin/>
-
-<div>
-
-OFFICE NO.959, BUILDING NO.4, B.L SURI CHAMBER, CHAWRI BAZAR, DELHI-110006
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<div
-className="
-border-t
-
-border-white/10
-"
->
-
-<div
-className="
-max-w-[1500px]
-
-mx-auto
-
-px-8
-
-py-8
-
-text-center
-
-text-gray-400
-"
->
-
-© 2026 TRANZO GLOBAL LOGISTICS. All Rights Reserved
-
-</div>
-
-<div 
-className="
-max-w-[1500px]
-
-mx-auto
-
-px-8
-
-py-8
-
-text-center
-
-text-gray-400
-"
->
-
-Developed and Maintained by CyBeR WoRlD
-
-</div>
-
-</div>
-
-</footer>
-
-)
-
+import { Phone, Mail, MapPin } from "lucide-react";
+import { serviceLinks, PHONE_DISPLAY, PHONE_HREF, EMAIL, ADDRESS } from "../site";
+
+const quickLinks = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about/who-we-are" },
+  { name: "Our Branches", href: "/branches" },
+  { name: "Fleet With Us", href: "/fleet-with-us" },
+  { name: "Contact", href: "/contact" },
+];
+const title = "mb-5 text-lg font-bold text-saffron";
+
+export default function Footer() {
+  return (
+    <footer className="bg-navy-deep text-white/80">
+      <div className="truck-stripe" />
+      <div className="mx-auto grid max-w-[1300px] gap-10 px-5 py-16 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+        <div>
+          <Image src="/logo.png" width={220} height={60} alt="Tranzo" className="rounded-xl bg-white p-3" />
+          <p className="mt-5 text-sm leading-7">Logistics solutions built for efficient transportation, warehousing and business growth.</p>
+          <p lang="hi" className="mt-3 font-semibold text-[#ffc53d]">साथ चलें, साथ बढ़ें</p>
+        </div>
+        <div>
+          <h3 className={title}>Quick Navigation</h3>
+          <ul className="space-y-3 text-sm">
+            {quickLinks.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-saffron">{l.name}</Link></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 className={title}>Services</h3>
+          <ul className="space-y-3 text-sm">
+            {serviceLinks.map((l) => <li key={l.href}><Link href={l.href} className="hover:text-saffron">{l.name}</Link></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 className={title}>Contact</h3>
+          <ul className="space-y-4 text-sm">
+            <li className="flex gap-3"><Phone size={18} className="shrink-0 text-saffron" /><a href={PHONE_HREF}>{PHONE_DISPLAY}</a></li>
+            <li className="flex gap-3"><Mail size={18} className="shrink-0 text-saffron" /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li className="flex gap-3"><MapPin size={18} className="shrink-0 text-saffron" /><span>{ADDRESS}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-white/10 px-5 py-6 text-center text-sm text-white/60">
+        <p>© 2026 TRANZO GLOBAL LOGISTICS. All Rights Reserved</p>
+        <p className="mt-2">Developed and Maintained by CyBeR WoRlD</p>
+      </div>
+    </footer>
+  );
 }

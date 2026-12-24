@@ -13,7 +13,7 @@ const timer=setTimeout(()=>{
 
 setShow(false);
 
-},3000);
+},1600);
 
 return()=>clearTimeout(timer);
 
@@ -28,25 +28,13 @@ className="
 fixed
 inset-0
 z-[9999]
-bg-black
+bg-cream
 flex
 items-center
 justify-center
 overflow-hidden
 "
 >
-
-{/* Glow */}
-
-<div
-className="
-absolute
-w-full
-h-full
-bg-orange-200
-animate-pulse
-"
-/>
 
 <div
 className="
@@ -57,7 +45,7 @@ text-center
 
 <div
 className="
-text-orange-500
+text-saffron-dark
 tracking-[8px]
 "
 >
@@ -78,11 +66,11 @@ WELCOME TO
 <p
 className="
 mt-6
-text-gray-400
+text-navy
 "
 >
 
-Premium Logistics Experience
+साथ चलें, साथ बढ़ें
 
 </p>
 
@@ -91,7 +79,7 @@ className="
 mt-10
 w-72
 h-1
-bg-white/10
+bg-navy/10
 rounded-full
 overflow-hidden
 mx-auto
@@ -102,7 +90,7 @@ mx-auto
 className="
 h-full
 bg-orange-500
-animate-[welcome_3s_linear]
+animate-[welcome_1.6s_linear]
 "
 />
 

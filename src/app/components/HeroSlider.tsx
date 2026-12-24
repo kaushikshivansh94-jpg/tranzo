@@ -2,323 +2,51 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { MessageCircle } from "lucide-react";
+import { WHATSAPP_HREF } from "../site";
 
 const slides = [
-
-{
-video:"/videos/slide2.mp4",
-
-title:"Fast Reliable Logistics",
-
-subtitle:"Move Freight With Confidence",
-
-button:"ABOUT US",
-
-link:"/about/who-we-are",
-
-boxTitle:"Why Choose TRANZO",
-
-boxDesc:
-"Professional logistics with fast delivery, secure transportation and customer-first operations."
-},
-
-{
-video:"/videos/slide2.mp4",
-
-title:"Complete Freight Services",
-
-subtitle:"Air · Road · Ocean",
-
-button:"Our Services",
-
-link:"/services/multimodal",
-
-boxTitle:"Our Services",
-
-boxDesc:
-"Domestic and international transport solutions tailored for every business."
-},
-
-{
-video:"/videos/slide2.mp4",
-
-title:"Smart Warehousing",
-
-subtitle:"Secure Storage Solutions",
-
-button:"Warehousing",
-
-link:"/services/warehouse",
-
-boxTitle:"Warehousing Services",
-
-boxDesc:
-"Modern warehousing and inventory operations designed for speed and efficiency."
-},
-
-{
-video:"/videos/slide2.mp4",
-
-title:"Need Support?",
-
-subtitle:"Let's Move Together",
-
-button:"Contact Us",
-
-link:"/contact",
-
-boxTitle:"Customer Support",
-
-boxDesc:
-"Our logistics specialists are available to support your transportation needs."
-}
-
+  { hindi: "भारत की रफ़्तार, आपका भरोसा", title: "Moving India's Cargo, City to City", text: "Road and multimodal transport with dependable execution for your business.", cta: "Road Transportation", href: "/services/road" },
+  { hindi: "हर माल, सही मंज़िल", title: "Complete Freight Services by Road, Air & Ocean", text: "Domestic and international transport solutions tailored for every business.", cta: "Our Services", href: "/services/multimodal" },
+  { hindi: "सुरक्षित भंडारण, समय पर वितरण", title: "Smart Warehousing for Growing Businesses", text: "Modern warehousing and inventory operations designed for speed and efficiency.", cta: "Warehousing", href: "/services/warehouse" },
+  { hindi: "साथ चलें, साथ बढ़ें", title: "Moving Together, Growing Together", text: "Our logistics specialists are ready to support your transportation needs.", cta: "Contact Us", href: "/contact" },
 ];
 
-export default function HeroSlider(){
+export default function HeroSlider() {
+  const [current, setCurrent] = useState(0);
 
-const [current,setCurrent]=useState(0);
+  useEffect(() => {
+    const timer = setTimeout(() => setCurrent((current + 1) % slides.length), 7000);
+    return () => clearTimeout(timer);
+  }, [current]);
 
-useEffect(()=>{
+  const slide = slides[current];
 
-const timer=setInterval(()=>{
+  return (
+    <section className="relative flex min-h-[640px] items-center overflow-hidden pt-20 lg:min-h-screen">
+      <video autoPlay muted loop playsInline preload="auto" className="absolute inset-0 h-full w-full object-cover">
+        <source src="/videos/slide2.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/20" />
 
-setCurrent(
-(prev)=>
-(prev+1)%slides.length
-);
-
-},9000);
-
-return()=>clearInterval(timer);
-
-},[]);
-
-const slide=slides[current];
-
-return(
-
-<section
-className="
-relative
-h-screen
-overflow-hidden
-"
->
-
-<video
-autoPlay
-muted
-loop
-playsInline
-preload="auto"
-className="
-absolute
-inset-0
-w-full
-h-full
-object-cover
-transition-opacity
-duration-[1800ms]
-ease-in-out
-animate-fade
-"
->
-
-<source
-src={slide.video}
-type="video/mp4"
-/>
-
-</video>
-
-<div className="absolute inset-0 bg-black/55"/>
-
-<div
-className="
-relative
-z-10
-max-w-7xl
-mx-auto
-h-full
-px-8
-grid
-lg:grid-cols-2
-items-center
-"
->
-
-{/* LEFT */}
-
-<div>
-
-<div
-className="
-inline-block
-bg-orange-500
-text-white
-px-6
-py-3
-rounded-full
-"
->
-TRANZO GLOBAL LOGISTICS
-</div>
-
-<h1
-className="
-mt-8
-text-white
-font-black
-text-6xl
-md:text-8xl
-"
->
-
-{slide.title}
-
-</h1>
-
-<p
-className="
-mt-6
-text-xl
-text-gray-300
-"
->
-
-{slide.subtitle}
-
-</p>
-
-<Link
-href={slide.link}
-className="
-inline-block
-mt-10
-bg-orange-500
-text-white
-px-8
-py-4
-rounded-xl
-"
->
-
-{slide.button}
-
-</Link>
-
-</div>
-
-
-{/* RIGHT CARD */}
-
-<div
-className="
-justify-self-end
-max-w-md
-"
->
-
-<div
-className="
-bg-black/35
-backdrop-blur-md
-rounded-3xl
-p-10
-border
-border-white/10
-"
->
-
-<div
-className="
-text-orange-500
-text-lg
-"
->
-
-{slide.boxTitle}
-
-</div>
-
-<p
-className="
-mt-6
-text-white
-leading-9
-text-lg
-"
->
-
-{slide.boxDesc}
-
-</p>
-
-<Link
-href={slide.link}
-className="
-inline-block
-mt-8
-bg-white
-text-black
-px-6
-py-3
-rounded-xl
-"
->
-
-Explore
-
-</Link>
-
-</div>
-
-</div>
-
-</div>
-
-
-{/* DOTS */}
-
-<div
-className="
-absolute
-bottom-8
-left-1/2
--translate-x-1/2
-flex
-gap-4
-"
->
-
-{slides.map((_,i)=>(
-
-<button
-key={i}
-onClick={()=>
-setCurrent(i)
-}
-className={`
-w-3
-h-3
-rounded-full
-${
-current===i
-?
-"bg-orange-500"
-:
-"bg-white"
-}
-`}
-/>
-
-))}
-
-</div>
-
-</section>
-
-);
-
+      <div className="relative mx-auto w-full max-w-[1300px] px-5 py-20 lg:px-8">
+        <p lang="hi" className="text-lg font-semibold text-[#ffc53d] md:text-2xl">{slide.hindi}</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-6xl">{slide.title}</h1>
+        <p className="mt-5 max-w-xl text-lg text-white/85">{slide.text}</p>
+        <div className="mt-9 flex flex-wrap gap-4">
+          <Link href={slide.href} className="rounded-full bg-saffron px-8 py-4 font-semibold text-white hover:bg-saffron-dark">{slide.cta}</Link>
+          <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border-2 border-white/70 px-8 py-4 font-semibold text-white hover:bg-white hover:text-navy">
+            <MessageCircle size={18} /> Get a Quote on WhatsApp
+          </a>
+        </div>
+        <div className="mt-12 flex gap-3">
+          {slides.map((s, i) => (
+            <button key={s.href} type="button" aria-label={`Slide ${i + 1}`} aria-current={current === i} onClick={() => setCurrent(i)}
+              className={`h-2 rounded-full ${current === i ? "w-10 bg-saffron" : "w-5 bg-white/50"}`} />
+          ))}
+        </div>
+      </div>
+      <div className="truck-stripe absolute inset-x-0 bottom-0" />
+    </section>
+  );
 }

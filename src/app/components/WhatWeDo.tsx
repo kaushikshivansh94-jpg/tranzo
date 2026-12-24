@@ -1,398 +1,51 @@
-"use client";
-
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Boxes, Factory, Weight, Globe2 } from "lucide-react";
+import Heading from "./Heading";
 
-const services = [
-
-{
-title:"Multimodal Transportation",
-desc:
-"Integrated transport systems delivering flexible movement and reliable execution globally.",
-points:[
-"Flexible Routing",
-"Faster Delivery",
-"Scalable Operations"
-],
-link:"/services/multimodal"
-},
-
-{
-title:"Road Transportation",
-desc:
-"Efficient road logistics supporting operational continuity and shipment visibility.",
-points:[
-"Wide Coverage",
-"Rapid Dispatch",
-"Safe Movement"
-],
-link:"/services/road"
-},
-
-{
-title:"Warehousing Solution",
-desc:
-"Modern storage environments improving inventory flow and business efficiency.",
-points:[
-"Secure Storage",
-"Inventory Visibility",
-"Flexible Capacity"
-],
-link:"/services/warehouse"
-},
-
-{
-title:"3PL & Inventory Management",
-desc:
-"Third party logistics built to simplify inventory and fulfillment operations.",
-points:[
-"Inventory Control",
-"Order Support",
-"Smart Coordination"
-],
-link:"/services/3pl"
-},
-
-{
-title:"4PL & In-plant Logistics",
-desc:
-"Complete logistics management integrated directly into business operations.",
-points:[
-"Process Planning",
-"Integrated Execution",
-"End To End Support"
-],
-link:"/services/4pl"
-},
-
-{
-title:"ODC / Project Cargo",
-desc:
-"Special cargo transportation with reliable planning and controlled execution.",
-points:[
-"Heavy Cargo",
-"Safe Handling",
-"Project Support"
-],
-link:"/services/project"
-},
-
-{
-title:"Port Management",
-desc:
-"Optimized cargo operations improving shipment movement and efficiency.",
-points:[
-"Cargo Handling",
-"Fast Turnaround",
-"Port Visibility"
-],
-link:"/services/port"
-},
-
-{
-title:"International Freight Forwarding",
-desc:
-"Global shipment coordination creating dependable international logistics.",
-points:[
-"Global Reach",
-"Documentation",
-"Cross Border"
-],
-link:"/services/freight"
-}
-
+const featured = [
+  { title: "Multimodal Transportation", img: "/services/multimodal.jpg", desc: "Integrated transport systems delivering flexible movement and reliable execution.", href: "/services/multimodal" },
+  { title: "Road Transportation", img: "/services/road.jpg", desc: "Efficient road logistics supporting continuity and shipment visibility.", href: "/services/road" },
+  { title: "Warehousing Solution", img: "/services/warehouse.jpg", desc: "Modern storage environments improving inventory flow and efficiency.", href: "/services/warehouse" },
+  { title: "Port Management", img: "/services/port.jpg", desc: "Optimized cargo operations improving shipment movement and turnaround.", href: "/services/port" },
 ];
 
-export default function WhatWeDo(){
-
-return(
-
-<section
-className="
-bg-black-to-b
-from-white
-to-orange-50
-py-28
-"
->
-
-<div
-className="
-max-w-[1500px]
-mx-auto
-px-8
-"
->
-
-<div
-className="
-text-center
-mb-20
-"
->
-
-<div
-className="
-uppercase
-tracking-[18px]
-text-orange-500
-mb-5
-"
->
-
-WHAT WE DO
-
-</div>
-
-<h2
-className="
-text-5xl
-lg:text-6xl
-font-bold
-text-orange-600
-mb-6
-"
->
-
-Solutions Built For Modern Logistics
-
-</h2>
-
-<p
-className="
-max-w-[850px]
-mx-auto
-text-white-600
-leading-8
-"
->
-
-Integrated logistics solutions helping businesses move
-faster with reliable transportation and execution.
-
-</p>
-
-</div>
-
-
-
-<div
-className="
-grid
-md:grid-cols-2
-xl:grid-cols-4
-gap-8
-"
->
-
-{
-
-services.map((service)=>(
-
-<div
-
-key={service.title}
-
-className="
-group
-
-bg-orange-200
-
-rounded-[35px]
-
-p-8
-
-shadow-lg
-
-hover:-translate-y-3
-
-hover:shadow-2xl
-
-transition
-"
->
-
-<div
-className="
-w-16
-
-h-16
-
-rounded-full
-
-bg-orange-100
-
-mb-8
-
-flex
-
-items-center
-
-justify-center
-
-group-hover:bg-orange-500
-
-transition
-"
->
-
-<div
-className="
-w-8
-
-h-8
-
-rounded-full
-
-bg-orange-500
-
-group-hover:bg-white
-"
-/>
-
-</div>
-
-
-
-<h3
-className="
-text-2xl
-
-font-bold
-
-text-[#17335D]
-
-mb-5
-"
->
-
-{service.title}
-
-</h3>
-
-
-
-<p
-className="
-text-gray-600
-
-leading-8
-
-mb-8
-"
->
-
-{service.desc}
-
-</p>
-
-
-
-<div
-className="
-text-black
-space-y-4
-
-mb-10
-"
->
-
-{
-
-service.points.map((point)=>(
-
-<div
-
-key={point}
-
-className="
-flex
-
-items-center
-
-gap-3
-"
->
-
-<span
-className="
-w-6
-h-6
-
-rounded-full
-
-bg-orange-500
-
-text-white
-
-flex 
-
-items-center
-
-justify-center
-
-text-white
-"
->
-
-✓
-
-</span>
-
-{point}
-
-</div>
-
-))
-
-}
-
-</div>
-
-
-
-<Link
-
-href={service.link}
-
-className="
-inline-flex
-
-items-center
-
-justify-center
-
-px-8
-
-py-4
-
-rounded-full
-
-bg-orange-500
-
-text-white
-
-hover:bg-gray-500
-
-transition
-"
->
-
-Learn More
-
-</Link>
-
-</div>
-
-))
-
-}
-
-</div>
-
-</div>
-
-</section>
-
-)
-
+const more = [
+  { title: "3PL & Inventory Management", icon: Boxes, desc: "Simplified inventory and fulfilment operations.", href: "/services/3pl" },
+  { title: "4PL & In-plant Logistics", icon: Factory, desc: "Logistics management built into your business operations.", href: "/services/4pl" },
+  { title: "ODC / Project Cargo", icon: Weight, desc: "Over-dimensional and heavy cargo with controlled execution.", href: "/services/project" },
+  { title: "International Freight Forwarding", icon: Globe2, desc: "Cross-border shipment coordination and documentation.", href: "/services/freight" },
+];
+
+export default function WhatWeDo() {
+  return (
+    <section className="bg-cream py-24">
+      <div className="mx-auto max-w-[1300px] px-5 lg:px-8">
+        <Heading hindi="हमारी सेवाएँ" title="What We Move, and How" text="Integrated logistics solutions helping businesses move faster with reliable transportation and execution." />
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {featured.map((s) => (
+            <Link key={s.href} href={s.href} className="group overflow-hidden rounded-2xl bg-white shadow-lg hover:-translate-y-2 hover:shadow-2xl">
+              <div className="relative h-48">
+                <Image src={s.img} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+              </div>
+              <div className="border-t-4 border-saffron p-6">
+                <h3 className="text-lg font-bold text-navy">{s.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{s.desc}</p>
+                <span className="mt-4 flex items-center gap-2 text-sm font-semibold text-saffron-dark">Learn more <ArrowRight size={16} /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {more.map((s) => (
+            <Link key={s.href} href={s.href} className="rounded-2xl border border-navy/10 bg-white p-6 hover:-translate-y-2 hover:border-saffron hover:shadow-xl">
+              <s.icon className="text-saffron" size={34} />
+              <h3 className="mt-4 font-bold text-navy">{s.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">{s.desc}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
