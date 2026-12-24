@@ -116,16 +116,19 @@ gap-14
 
 <Image
 
-src="/logo.jpg"
+src="/logo.png"
 
 width={220}
 
-height={220}
+height={68}
 
 alt="Tranzo"
 
 className="
 mb-8
+rounded-xl
+bg-white
+p-3
 "
 />
 
