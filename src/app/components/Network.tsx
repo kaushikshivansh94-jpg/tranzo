@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 import Heading from "./Heading";
 import { branchCities } from "../site";
 
-export default function Network() {
+export default function Network({ showMapLink = true }: { showMapLink?: boolean }) {
   return (
     <section className="bg-white py-24">
       <div className="mx-auto max-w-[1100px] px-5 text-center lg:px-8">
@@ -15,7 +15,9 @@ export default function Network() {
             </li>
           ))}
         </ul>
-        <Link href="/branches" className="mt-10 inline-block rounded-full bg-navy px-8 py-4 font-semibold text-white hover:bg-navy-deep">View Branch Map</Link>
+        {showMapLink && (
+          <Link href="/branches" className="mt-10 inline-block rounded-full bg-navy px-8 py-4 font-semibold text-white hover:bg-navy-deep">View Branch Map</Link>
+        )}
       </div>
     </section>
   );
