@@ -3,504 +3,84 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { aboutLinks, serviceLinks, PHONE_DISPLAY, PHONE_HREF } from "../site";
+
+const groups = [
+  { name: "About Us", links: aboutLinks },
+  { name: "Services", links: serviceLinks },
+];
+const pages = [
+  { name: "Our Branches", href: "/branches" },
+  { name: "Fleet With Us", href: "/fleet-with-us" },
+  { name: "Contact", href: "/contact" },
+];
+const item = "text-sm font-medium text-navy hover:text-saffron-dark";
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  const services = [
-    "Multimodal Transportation",
-    "Road Transportation",
-    "Warehousing Solution",
-    "3PL & Inventory Management",
-    "4PL & In-plant Logistics",
-    "ODC / Project Cargo",
-    "Port Management",
-    "International Freight Forwarding",
-  ];
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
-    <>
-      {/* NAVBAR */}
+    <header className="fixed inset-x-0 top-0 z-40 bg-white shadow-md">
+      <div className="truck-stripe" />
+      <div className="mx-auto flex h-[74px] max-w-[1500px] items-center justify-between px-5 lg:px-8">
+        <Link href="/" onClick={close}>
+          <Image src="/logo.png" width={180} height={49} alt="Tranzo" priority />
+        </Link>
 
-      <header className="fixed top-0 left-0 w-full bg-orange-200 shadow-md z-40">
+        <nav className="hidden items-center gap-7 lg:flex">
+          <Link href="/" className={item}>Home</Link>
+          {groups.map((group) => (
+            <div key={group.name} className="group relative flex h-[74px] items-center">
+              <button type="button" className={`flex items-center gap-1 ${item}`}>
+                {group.name} <ChevronDown size={15} />
+              </button>
+              <div className="invisible absolute left-0 top-full w-72 rounded-b-2xl border-t-4 border-saffron bg-white p-2 opacity-0 shadow-xl group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                {group.links.map((link) => (
+                  <Link key={link.href} href={link.href} className={`block rounded-lg px-3 py-2 hover:bg-cream ${item}`}>
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+          {pages.map((page) => (
+            <Link key={page.href} href={page.href} className={item}>{page.name}</Link>
+          ))}
+          <a href={PHONE_HREF} className="flex items-center gap-2 rounded-full bg-saffron px-5 py-2.5 text-sm font-semibold text-white hover:bg-saffron-dark">
+            <Phone size={15} /> {PHONE_DISPLAY}
+          </a>
+        </nav>
 
-        <div className="max-w-[1600px] mx-auto">
+        <button type="button" className="p-2 text-navy lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
 
-          <div className="h-[80px] px-6 lg:px-8 flex items-center justify-between">
-
-            {/* LOGO */}
-
-            <Link
-              href="/"
-              className="flex items-center gap-4"
-            >
-
-              <Image
-                src="/logo.png"
-                width={180}
-                height={56}
-                alt="Tranzo"
-                priority
-              />
-
-            
+      {open && (
+        <nav className="max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-navy/10 bg-white px-5 py-4 lg:hidden">
+          <Link href="/" onClick={close} className="block py-2 font-semibold text-navy">Home</Link>
+          {groups.map((group) => (
+            <details key={group.name} className="py-2">
+              <summary className="cursor-pointer font-semibold text-navy">{group.name}</summary>
+              {group.links.map((link) => (
+                <Link key={link.href} href={link.href} onClick={close} className="block py-2 pl-4 text-sm text-navy">
+                  {link.name}
+                </Link>
+              ))}
+            </details>
+          ))}
+          {pages.map((page) => (
+            <Link key={page.href} href={page.href} onClick={close} className="block py-2 font-semibold text-navy">
+              {page.name}
             </Link>
-
-
-            {/* DESKTOP */}
-
-            <nav className="hidden lg:flex items-center gap-10">
-
-
-              <Link
-                href="/"
-                className="hover:text-orange-500"
-              >
-                Home
-              </Link>
-
-
-              {/* ABOUT */}
-
-              <div
-                className="
-                relative
-                group
-                h-[96px]
-                flex
-                items-center
-              "
-              >
-
-                <button
-                  className="
-                  flex
-                  items-center
-                  gap-2
-                  hover:text-orange-500
-                "
-                >
-
-                  About Us
-
-                  <ChevronDown size={16} />
-
-                </button>
-
-
-                <div
-                 className="
-absolute
-top-full
-left-1/2
--translate-x-1/2
-mt-4
-hidden
-group-hover:block
-w-[360px]
-bg-orange-200
-backdrop-blur-xl
-rounded-3xl
-shadow-2xl
-w-[800px]
-p-6
-z-50
-whitespace-nowrap
-"
-                >
-
-                  <Link
-                    href="/about/who-we-are"
-                    className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-"
-                  >
-                    Who we are
-                  </Link>
-
-
-                  <Link
-                    href="/about/message-management"
-                    className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-"
-                  >
-                    Message from Management
-                  </Link>
-
-                </div>
-
-              </div>
-
-
-
-              {/* SERVICES */}
-
-              <div
-                className="
-                relative
-                group
-                h-[96px]
-                flex
-                items-center
-              "
-              >
-
-                <button
-                  className="
-                  flex
-                  items-center
-                  gap-2
-                  hover:text-orange-500
-                "
-                >
-
-                  Services
-
-                  <ChevronDown size={16} />
-
-                </button>
-
-
-                <div
-                className="
-absolute
-top-full
-left-1/2
--translate-x-1/2
-mt-4
-hidden
-group-hover:block
-w-[360px]
-bg-orange-200
-backdrop-blur-xl
-rounded-3xl
-shadow-2xl
-w-[400px]
-p-6
-z-50
-whitespace-nowrap
-"
->
-
-<Link
-href="/services/multimodal"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-Multimodal Transportation
-</Link>
-
-<Link
-href="/services/road"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-Road Transportation
-</Link>
-
-<Link
-href="/services/warehouse"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-Warehousing Solution
-</Link>
-
-<Link
-href="/services/3pl"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-3PL & Inventory Management
-</Link>
-
-<Link
-href="/services/4pl"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-4PL & In-plant Logistics
-</Link>
-
-<Link
-href="/services/project"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-ODC / Project Cargo
-</Link>
-
-<Link
-href="/services/port"
-className="
-block
-w-full
-px-4
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-Port Management
-</Link>
-
-<Link
-href="/services/freight"
-className="
-block
-w-full
-px-3
-py-3
-rounded-xl
-text-white
-hover:bg-orange-500/20
-transition
-">
-International Freight Forwarding
-</Link>
-
-</div>
-              </div>
-
-
-              <Link
-                href="/branches"
-                className="hover:text-orange-500"
-              >
-                Our Branches
-              </Link>
-
-
-              <Link
-                href="/fleet-with-us"
-                className="hover:text-orange-500"
-              >
-                Fleet With Us
-              </Link>
-
-
-              <Link
-                href="/contact"
-                className="hover:text-orange-500"
-              >
-                Contact
-              </Link>
-
-            </nav>
-
-
-
-            {/* MOBILE */}
-
-            <button
-              className="lg:hidden"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
-
-              {
-                mobileOpen
-                  ?
-                  <X size={20} />
-                  :
-                  <Menu size={20} />
-              }
-
-            </button>
-
-          </div>
-
-        </div>
-
-      </header>
-
-
-
-      {/* MOBILE MENU */}
-
-      <div
-        className={`
-        fixed
-        top-[96px]
-        left-10
-        w-full
-        bg-orange-300
-        z-20
-        overflow-auto
-        transition-all
-        duration-500
-
-        ${
-          mobileOpen
-            ? "h-[calc(100vh-96px)]"
-            : "h-0"
-        }
-      `}
-      >
-
-        <div className=" text-2xl p-8 space-y-7 font-semibold">
-
-          <Link href="/" >
-            Home
-          </Link>
-</div>
-
-          <div>
-
-            <h3 className="p-8 font-semibold">
-              About Us
-            </h3>
-
-            <div className="pl-5 pt-4 space-y-4">
-
-              <Link href="/about/who-we-are">
-                Who we are
-              </Link>
-                
-                <div className="p-1 space-y-1"></div>
-
-              <Link href="/about/message-management">
-                Message from Management
-              </Link>
-
-                 
-            </div>
-
-          </div>
-
-
-          <div>
-
-            <h3 className=" p-8 font-semibold">
-              Services
-            </h3>
-
-              
-
-            <div className="pl-5 pt-4 space-y-4">
-
-              <a href="/services/multimodal">Multimodal Transportation</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/road">
-Road Transportation
-</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/warehouse">
-Warehousing Solution
-</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/inventory">
-Inventory Management
-</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/logistics">
-4PL & In-plant Logistics
-</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/cargo">
-ODC / Project Cargo
-</a>
-                <div className="p-1 space-y-1"></div>
-
-<a href="/services/freight">
-International Freight
-</a>
- 
-
-
-              ))
-
-            </div>
-
-
-          </div>
-
-                <div className="text-2xl p-8 space-y-3 font-semibold">
-
-          <Link href="/branches">
-            Our Branches
-          </Link>
-</div>
-                <div className="text-2xl p-8 space-y-3 font-semibold">
-
-          <Link href="/fleet-with-us">
-            Fleet With Us
-          </Link>
-</div>
-
-
-                <div className="text-2xl p-8 space-y-3 font-semibold">
-
-          <Link href="/contact">
-            Contact
-          </Link>
-</div>
-        </div>
-
-      
-    </>
+          ))}
+          <a href={PHONE_HREF} className="mt-3 block rounded-full bg-saffron py-3 text-center font-semibold text-white">
+            Call {PHONE_DISPLAY}
+          </a>
+        </nav>
+      )}
+    </header>
   );
 }
